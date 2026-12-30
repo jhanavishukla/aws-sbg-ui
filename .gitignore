@@ -1,0 +1,29 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local logs and temporary files
+*.log
+tmp/
+temp/
+
+# Future local environment / secrets (Phase 2 safety net)
+.env
+.env.*
+!.env.example
+
+# Future Python / SQLite artifacts (do not commit)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.sqlite
+*.sqlite3
+*.db

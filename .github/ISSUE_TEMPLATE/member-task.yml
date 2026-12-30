@@ -1,0 +1,73 @@
+name: Member Task Ticket
+description: Track a scoped frontend or documentation task for AWS Student Builder Group — RBU.
+title: "[TASK]: "
+labels:
+  - task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to assign and track a single modular task for the static UI prototype.
+  - type: input
+    id: ticket-id
+    attributes:
+      label: Ticket ID
+      description: Unique short identifier for tracking (e.g., S1C-04, UI-07).
+      placeholder: "e.g., S1C-01"
+    validations:
+      required: true
+  - type: input
+    id: assigned-member
+    attributes:
+      label: Assigned Member
+      description: GitHub handle or role of the student working on this task.
+      placeholder: "e.g., @username"
+    validations:
+      required: true
+  - type: dropdown
+    id: page-module
+    attributes:
+      label: Page / Module
+      description: Primary page or shared asset affected by this task.
+      options:
+        - Repo / Docs (README, Templates)
+        - Shared Styles (assets/css/styles.css)
+        - Shared Data & Nav (assets/js/data.js, nav.js)
+        - Home (index.html)
+        - About (about.html)
+        - Events (events.html)
+        - Announcements & Speakers (speakers.html)
+        - Team (team.html)
+        - Contact (contact.html)
+        - Interactive Backdrop / Tour (tour.js)
+        - Easter Egg (easter-egg.js)
+    validations:
+      required: true
+  - type: textarea
+    id: task-description
+    attributes:
+      label: Task Description
+      description: Clearly describe what needs to be added, updated, or fixed.
+      placeholder: "Summarize the exact change expected, including any placeholder content rules."
+    validations:
+      required: true
+  - type: input
+    id: due-date
+    attributes:
+      label: Due Date
+      description: Target completion date in YYYY-MM-DD format.
+      placeholder: "YYYY-MM-DD"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Checklist of concrete conditions required before marking this ticket done.
+      value: |
+        - [ ] Matches the approved palette and anti-slop rules (no glow, no glassmorphism, no // nav prefixes)
+        - [ ] Tested locally in PowerShell via `python -m http.server 8000`
+        - [ ] Responsive on desktop and mobile widths
+        - [ ] No invented real names, emails, or backend files added
+    validations:
+      required: true
