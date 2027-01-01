@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Rushikesh Batkamwar anime portrait">
+  <rect width="360" height="400" fill="#141926"/>
+  <path d="M0 300 H360 V400 H0 Z" fill="#1a2133"/>
+  <path d="M74 400 C82 298, 126 280, 180 280 C234 280, 278 298, 286 400 Z" fill="#1f273c"/>
+  <path d="M154 280 L180 338 L206 280 Z" fill="#f3f4f6"/>
+  <rect x="162" y="236" width="36" height="50" rx="14" fill="#dcb6a0"/>
+  <path d="M122 162 C122 120, 238 120, 238 162 L234 218 C230 246, 206 262, 180 262 C154 262, 130 246, 126 218 Z" fill="#ecc7b2"/>
+  <path d="M126 216 C132 246, 154 262, 180 262 C206 262, 228 246, 234 216 L228 232 C216 248, 198 254, 180 254 C162 254, 144 248, 132 232 Z" fill="#232635"/>
+  <path d="M116 164 C120 98, 242 98, 244 164 C224 140, 200 144, 180 132 C160 144, 136 140, 116 164 Z" fill="#1e2230"/>
+  <rect x="138" y="178" width="36" height="20" rx="4" fill="#0f131c" stroke="#8f62c2" stroke-width="2"/>
+  <rect x="186" y="178" width="36" height="20" rx="4" fill="#0f131c" stroke="#8f62c2" stroke-width="2"/>
+  <line x1="174" y1="187" x2="186" y2="187" stroke="#8f62c2" stroke-width="2"/>
+  <path d="M168 232 Q180 239 192 232" fill="none" stroke="#855850" stroke-width="2.6" stroke-linecap="round"/>
+</svg>

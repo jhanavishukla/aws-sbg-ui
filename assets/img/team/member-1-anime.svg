@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Arpit Gupta anime portrait">
+  <rect width="360" height="400" fill="#141926"/>
+  <path d="M0 300 H360 V400 H0 Z" fill="#1a2133"/>
+  <path d="M76 400 C84 300, 128 282, 180 282 C232 282, 276 300, 284 400 Z" fill="#232b40"/>
+  <path d="M150 282 L180 342 L210 282 Z" fill="#e9ecf4"/>
+  <path d="M168 282 L180 326 L192 282 Z" fill="#8f62c2"/>
+  <rect x="160" y="236" width="40" height="50" rx="14" fill="#dfbaa5"/>
+  <path d="M122 162 C122 120, 238 120, 238 162 L234 218 C230 246, 206 262, 180 262 C154 262, 130 246, 126 218 Z" fill="#f0cbb8"/>
+  <path d="M114 166 C116 98, 246 96, 246 168 C228 142, 204 148, 182 134 C162 150, 136 146, 114 166 Z" fill="#1e2230"/>
+  <ellipse cx="158" cy="192" rx="9" ry="11" fill="#1e2230"/>
+  <ellipse cx="202" cy="192" rx="9" ry="11" fill="#1e2230"/>
+  <circle cx="160" cy="188" r="3.2" fill="#f3f4f6"/>
+  <circle cx="204" cy="188" r="3.2" fill="#f3f4f6"/>
+  <path d="M144 172 Q158 167 170 172" fill="none" stroke="#1e2230" stroke-width="3" stroke-linecap="round"/>
+  <path d="M190 172 Q202 167 216 172" fill="none" stroke="#1e2230" stroke-width="3" stroke-linecap="round"/>
+  <path d="M168 228 Q180 236 192 228" fill="none" stroke="#855850" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

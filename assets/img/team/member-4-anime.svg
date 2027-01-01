@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Teena Motwani anime portrait">
+  <rect width="360" height="400" fill="#141926"/>
+  <path d="M0 300 H360 V400 H0 Z" fill="#1a2133"/>
+  <path d="M104 168 C104 96, 256 96, 256 168 L266 296 L94 296 Z" fill="#2d2342"/>
+  <path d="M80 400 C88 302, 130 284, 180 284 C230 284, 272 302, 280 400 Z" fill="#262038"/>
+  <path d="M156 284 L180 334 L204 284 Z" fill="#f3f4f6"/>
+  <rect x="162" y="236" width="36" height="50" rx="14" fill="#e5c1ad"/>
+  <path d="M124 164 C124 122, 236 122, 236 164 L232 218 C228 246, 206 262, 180 262 C154 262, 132 246, 128 218 Z" fill="#f4d2bf"/>
+  <path d="M118 170 C138 122, 224 122, 242 170 C220 150, 198 158, 180 144 C162 158, 140 150, 118 170 Z" fill="#49345f"/>
+  <ellipse cx="158" cy="192" rx="9" ry="11" fill="#252033"/>
+  <ellipse cx="202" cy="192" rx="9" ry="11" fill="#252033"/>
+  <circle cx="160" cy="188" r="3.2" fill="#f3f4f6"/>
+  <circle cx="204" cy="188" r="3.2" fill="#f3f4f6"/>
+  <path d="M169 228 Q180 236 191 228" fill="none" stroke="#8f5c54" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

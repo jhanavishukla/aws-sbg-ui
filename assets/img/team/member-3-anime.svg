@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" role="img" aria-label="Prince Maurya anime portrait">
+  <rect width="360" height="400" fill="#141926"/>
+  <path d="M0 300 H360 V400 H0 Z" fill="#1a2133"/>
+  <path d="M74 400 C82 298, 126 280, 180 280 C234 280, 278 298, 286 400 Z" fill="#222a3f"/>
+  <path d="M154 280 L180 338 L206 280 Z" fill="#e9ecf4"/>
+  <rect x="162" y="236" width="36" height="50" rx="14" fill="#dcb6a0"/>
+  <path d="M122 162 C122 120, 238 120, 238 162 L234 218 C230 246, 206 262, 180 262 C154 262, 130 246, 126 218 Z" fill="#ecc7b2"/>
+  <path d="M116 164 C120 98, 242 98, 244 164 C224 140, 200 144, 180 132 C160 144, 136 140, 116 164 Z" fill="#1c1f2b"/>
+  <ellipse cx="158" cy="190" rx="9" ry="11" fill="#1c1f2b"/>
+  <ellipse cx="202" cy="190" rx="9" ry="11" fill="#1c1f2b"/>
+  <circle cx="160" cy="186" r="3.2" fill="#f3f4f6"/>
+  <circle cx="204" cy="186" r="3.2" fill="#f3f4f6"/>
+  <path d="M154 220 Q168 214 180 220 Q192 214 206 220" fill="none" stroke="#1c1f2b" stroke-width="4" stroke-linecap="round"/>
+  <path d="M170 232 Q180 238 190 232" fill="none" stroke="#855850" stroke-width="2.6" stroke-linecap="round"/>
+</svg>
