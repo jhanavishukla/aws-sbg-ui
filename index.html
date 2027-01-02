@@ -7,7 +7,7 @@
   <title>AWS Student Builder Group — RBU</title>
   <meta name="description"
     content="A student-led community at RBU focused on hands-on cloud workshops, study circles, and open project demos.">
-  <link rel="stylesheet" href="assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="assets/css/styles.css?v=30">
 </head>
 
 <body data-page="home">
@@ -15,21 +15,92 @@
   <header id="site-header"></header>
 
   <main id="main-content">
-    <section class="hero" aria-label="Introduction">
+    <section class="hero" id="hero-stage" aria-label="Introduction">
       <div class="container">
-        <div class="hero-inner">
-          <h1 class="hero-title">
-            Build, Learn, Connect<br>
-            with <span class="accent-text">AWS SBG RBU</span>
-          </h1>
-          <p class="hero-lead">
-            A student-led community at Ramdeobaba University focused on hands-on workshops, study circles, and open
-            project demos.
-          </p>
-          <div class="btn-group">
-            <a class="btn btn-primary btn-hero" href="#group-photo">Start quest</a>
-            <a class="btn btn-secondary btn-hero" href="events.html">View events</a>
+        <div class="hero-grid">
+          <div class="hero-inner">
+            <h1 class="hero-title">
+              Build, Learn, Connect<br>
+              with <span class="accent-text">AWS SBG RBU</span>
+            </h1>
+            <p class="hero-lead">
+              A student-led community at Ramdeobaba University focused on hands-on workshops, study circles, and open
+              project demos.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn-primary btn-hero" href="#group-photo">Start quest</a>
+              <a class="btn btn-secondary btn-hero" href="events.html">View events</a>
+            </div>
+            <div class="flow-marquee" aria-label="Cloud builder lifecycle">
+              <div class="flow-track">
+                <span class="flow-item">LEARN</span><span class="flow-dot dot-purple" aria-hidden="true"></span>
+                <span class="flow-item">BUILD</span><span class="flow-dot dot-lavender" aria-hidden="true"></span>
+                <span class="flow-item">SHIP</span><span class="flow-dot dot-pink" aria-hidden="true"></span>
+                <span class="flow-item">CONNECT</span><span class="flow-dot dot-blue" aria-hidden="true"></span>
+
+                <span class="flow-item" aria-hidden="true">LEARN</span><span class="flow-dot dot-purple" aria-hidden="true"></span>
+                <span class="flow-item" aria-hidden="true">BUILD</span><span class="flow-dot dot-lavender" aria-hidden="true"></span>
+                <span class="flow-item" aria-hidden="true">SHIP</span><span class="flow-dot dot-pink" aria-hidden="true"></span>
+                <span class="flow-item" aria-hidden="true">CONNECT</span><span class="flow-dot dot-blue" aria-hidden="true"></span>
+              </div>
+            </div>
           </div>
+
+          <div class="hero-visual" aria-label="AWS SBG RBU Builder Preview">
+            <div class="hero-sticker sticker-chapter">
+              <span class="sticker-dot" aria-hidden="true"></span>
+              RBU CHAPTER
+            </div>
+            <div class="hero-sticker sticker-builders">26+ BUILDERS</div>
+            <div class="hero-sticker sticker-topics">CLOUD &bull; DEVOPS</div>
+
+            <div class="hero-showcase-card">
+              <div class="showcase-bar">
+                <span class="showcase-dots" aria-hidden="true">
+                  <i class="dot-pink"></i>
+                  <i class="dot-amber"></i>
+                  <i class="dot-blue"></i>
+                </span>
+                <span class="showcase-title">BUILDER.EXE</span>
+              </div>
+              <div class="showcase-media">
+                <img src="assets/img/team/mascot-female-varsity.jpg"
+                  alt="AWS Student Builder Group RBU pixel mascot wearing varsity jacket"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                <div class="team-card-fallback" style="display:none;" aria-hidden="true">
+                  <small>AWS SBG RBU</small>
+                </div>
+              </div>
+              <div class="showcase-foot">
+                <span>STUDENT BUILDERS</span>
+                <span class="showcase-tag">AWS RBU</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-features-section" aria-label="What we build">
+      <div class="container">
+        <div class="home-features-grid">
+          <article class="feature-card feature-purple">
+            <span class="feature-eyebrow">HANDS-ON</span>
+            <h2>Workshops</h2>
+            <p>Guided cloud labs, deployments, and tooling sessions where students ship real projects together.</p>
+          </article>
+
+          <article class="feature-card feature-pink">
+            <span class="feature-eyebrow">COMMUNITY</span>
+            <h2>Study Circles</h2>
+            <p>Peer-led learning tracks covering AWS fundamentals, Linux, containers, and certification prep.</p>
+          </article>
+
+          <article class="feature-card feature-blue">
+            <span class="feature-eyebrow">SHOWCASE</span>
+            <h2>Project Demos</h2>
+            <p>Open demo days and candid builder talks sharing architecture notes, lessons, and wins.</p>
+          </article>
         </div>
       </div>
     </section>
@@ -49,6 +120,7 @@
 
   <script src="assets/js/data.js"></script>
   <script src="assets/js/nav.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 
 </html>

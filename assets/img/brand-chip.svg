@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36" role="img" aria-label="AWS SBG RBU pixel chip logo" shape-rendering="crispEdges">
+  <!-- Top pins -->
+  <rect x="10" y="2" width="3" height="5" fill="#8f62c2"/>
+  <rect x="16.5" y="2" width="3" height="5" fill="#8f62c2"/>
+  <rect x="23" y="2" width="3" height="5" fill="#8f62c2"/>
+  <!-- Bottom pins -->
+  <rect x="10" y="29" width="3" height="5" fill="#8f62c2"/>
+  <rect x="16.5" y="29" width="3" height="5" fill="#8f62c2"/>
+  <rect x="23" y="29" width="3" height="5" fill="#8f62c2"/>
+  <!-- Left pins -->
+  <rect x="2" y="10" width="5" height="3" fill="#8f62c2"/>
+  <rect x="2" y="16.5" width="5" height="3" fill="#8f62c2"/>
+  <rect x="2" y="23" width="5" height="3" fill="#8f62c2"/>
+  <!-- Right pins -->
+  <rect x="29" y="10" width="5" height="3" fill="#8f62c2"/>
+  <rect x="29" y="16.5" width="5" height="3" fill="#8f62c2"/>
+  <rect x="29" y="23" width="5" height="3" fill="#8f62c2"/>
+  <!-- Outer chip body -->
+  <rect x="7" y="7" width="22" height="22" fill="#141926" stroke="#8f62c2" stroke-width="2"/>
+  <!-- Inner die -->
+  <rect x="12" y="12" width="12" height="12" fill="#252033" stroke="#a4adc2" stroke-width="1"/>
+  <!-- Pixel core -->
+  <rect x="15" y="15" width="6" height="6" fill="#8f62c2"/>
+  <rect x="15" y="15" width="2" height="2" fill="#f3f4f6"/>
+</svg>
