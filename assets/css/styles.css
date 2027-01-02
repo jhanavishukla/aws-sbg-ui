@@ -517,20 +517,135 @@ main {
 }
 
 .showcase-media {
+  position: relative;
   width: 100%;
   aspect-ratio: 4 / 4.2;
   overflow: hidden;
-  background: #181e2e;
+  background: #111622;
+  background-image:
+    linear-gradient(to right, rgba(45, 54, 77, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 54, 77, 0.35) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
-.showcase-media img {
+.builder-stage {
+  position: relative;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  image-rendering: pixelated;
+  min-height: 250px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  background: transparent !important;
 }
+
+.sprite-canvas {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: 70%;
+  max-height: 195px;
+  aspect-ratio: 8 / 9;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  background: transparent !important;
+  mix-blend-mode: normal;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+
+/* Cloud-shaped speech callout connected down to her head */
+.mascot-bubble {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  background: #e6edf7;
+  color: #0e131b;
+  border: 2.5px solid #f2a65a;
+  box-shadow:
+    3px 3px 0px #0b0e16,
+    -10px 4px 0 -4px #e6edf7,
+    -10px 4px 0 -1.5px #f2a65a,
+    10px 4px 0 -4px #e6edf7,
+    10px 4px 0 -1.5px #f2a65a;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bubble-puffs {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0;
+  height: 26px;
+  pointer-events: none;
+}
+
+.puff {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  background: #e6edf7;
+  border: 2px solid currentColor;
+  box-shadow: 2px 2px 0 #0b0e16;
+  transform: translateX(-50%);
+}
+
+.puff-1 {
+  top: 3px;
+  width: 10px;
+  height: 10px;
+}
+
+.puff-2 {
+  top: 15px;
+  width: 7px;
+  height: 7px;
+}
+
+.bubble-symbol {
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.mascot-bubble[data-mood="learn"] {
+  border-color: #8f62c2;
+  color: #8f62c2;
+  box-shadow: 3px 3px 0 #0b0e16, -10px 4px 0 -4px #e6edf7, -10px 4px 0 -1.5px #8f62c2, 10px 4px 0 -4px #e6edf7, 10px 4px 0 -1.5px #8f62c2;
+}
+.mascot-bubble[data-mood="learn"] .bubble-text { color: #0e131b; }
+
+.mascot-bubble[data-mood="build"] {
+  border-color: #58a6ff;
+  color: #58a6ff;
+  box-shadow: 3px 3px 0 #0b0e16, -10px 4px 0 -4px #e6edf7, -10px 4px 0 -1.5px #58a6ff, 10px 4px 0 -4px #e6edf7, 10px 4px 0 -1.5px #58a6ff;
+}
+.mascot-bubble[data-mood="build"] .bubble-text { color: #0e131b; }
+
+.mascot-bubble[data-mood="connect"] {
+  border-color: #f2a65a;
+  color: #f2a65a;
+  box-shadow: 3px 3px 0 #0b0e16, -10px 4px 0 -4px #e6edf7, -10px 4px 0 -1.5px #f2a65a, 10px 4px 0 -4px #e6edf7, 10px 4px 0 -1.5px #f2a65a;
+}
+.mascot-bubble[data-mood="connect"] .bubble-text { color: #0e131b; }
 
 .showcase-foot {
   display: flex;
@@ -2072,4 +2187,330 @@ main section[id] {
     transform: none !important;
     transition: none !important;
   }
+
+  .mascot-bubble,
+  .mascot-shadow {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Scoped Contact Page (contact.html)
+   ========================================================================== */
+.contact-header {
+  margin-bottom: 2rem;
+}
+
+.contact-eyebrow {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #f2a65a;
+}
+
+.contact-header h1 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #f3f4f6;
+}
+
+.contact-header .contact-lead {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #a4adc2;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.social-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.75rem;
+  background: #141926;
+  border-radius: 6px;
+  box-shadow: 6px 6px 0px #0b0e16;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.social-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px #0b0e16;
+}
+
+.social-card-pink {
+  border: 3.5px solid #e06c9f;
+}
+
+.social-card-blue {
+  border: 3.5px solid #58a6ff;
+}
+
+.card-tick {
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #3c4764;
+  transition: color 0.16s ease;
+  pointer-events: none;
+}
+
+.tick-tl { top: 8px; left: 10px; }
+.tick-tr { top: 8px; right: 10px; }
+.tick-bl { bottom: 8px; left: 10px; }
+.tick-br { bottom: 8px; right: 10px; }
+
+.social-card-pink:hover .card-tick { color: #e06c9f; }
+.social-card-blue:hover .card-tick { color: #58a6ff; }
+
+.social-badge {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.social-card-pink .social-badge { color: #e06c9f; }
+.social-card-blue .social-badge { color: #58a6ff; }
+
+.social-card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #f3f4f6;
+}
+
+.social-handle {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #a984d4;
+}
+
+.social-desc {
+  margin: 0 0 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: #a4adc2;
+  flex: 1 1 auto;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 0.65rem 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 2px solid #0b0e16;
+  box-shadow: 4px 4px 0px #0b0e16;
+  color: #0b0e16;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.social-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #0b0e16;
+  color: #0b0e16;
+}
+
+.social-btn-pink { background: #e06c9f; }
+.social-btn-blue { background: #58a6ff; }
+
+@media (max-width: 720px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Scoped Team Card Color-Coded Borders & Role Accents (team.html)
+   ========================================================================== */
+#core-team-grid .team-card-front,
+#core-team-grid .team-card-back {
+  border-width: 3px;
+  box-shadow: 6px 6px 0px #0b0e16;
+}
+
+#core-team-grid .team-card:hover .team-card-inner,
+#core-team-grid .team-card:focus-within .team-card-inner {
+  transform: rotateY(180deg) translate(2px, -2px);
+}
+
+#core-team-grid .team-card:hover .team-card-front,
+#core-team-grid .team-card:hover .team-card-back,
+#core-team-grid .team-card:focus-within .team-card-front,
+#core-team-grid .team-card:focus-within .team-card-back {
+  box-shadow: 8px 8px 0px #0b0e16;
+}
+
+/* Leadership: Group Leader & Campus Leader (Purple #8f62c2) */
+.team-row-top .team-card .team-card-front,
+.team-row-top .team-card .team-card-back {
+  border-color: #8f62c2;
+}
+
+.team-row-top .team-card .team-card-role {
+  color: #a984d4;
+}
+
+.team-row-top .team-card .team-card-role::before {
+  content: "◆ ";
+  color: #a984d4;
+}
+
+/* Technical Head (Sky Blue #58a6ff) */
+.team-row-bottom .team-card:nth-child(1) .team-card-front,
+.team-row-bottom .team-card:nth-child(1) .team-card-back {
+  border-color: #58a6ff;
+}
+
+.team-row-bottom .team-card:nth-child(1) .team-card-role {
+  color: #58a6ff;
+}
+
+.team-row-bottom .team-card:nth-child(1) .team-card-role::before {
+  content: "■ ";
+  color: #58a6ff;
+}
+
+/* Socials & Graphics Head (Soft Pink #e06c9f) */
+.team-row-bottom .team-card:nth-child(2) .team-card-front,
+.team-row-bottom .team-card:nth-child(2) .team-card-back {
+  border-color: #e06c9f;
+}
+
+.team-row-bottom .team-card:nth-child(2) .team-card-role {
+  color: #e06c9f;
+}
+
+.team-row-bottom .team-card:nth-child(2) .team-card-role::before {
+  content: "▸ ";
+  color: #e06c9f;
+}
+
+/* Events Head & Marketing Head (Warm Amber #f2a65a) */
+.team-row-bottom .team-card:nth-child(3) .team-card-front,
+.team-row-bottom .team-card:nth-child(3) .team-card-back,
+.team-row-bottom .team-card:nth-child(4) .team-card-front,
+.team-row-bottom .team-card:nth-child(4) .team-card-back {
+  border-color: #f2a65a;
+}
+
+.team-row-bottom .team-card:nth-child(3) .team-card-role,
+.team-row-bottom .team-card:nth-child(4) .team-card-role {
+  color: #f2a65a;
+}
+
+.team-row-bottom .team-card:nth-child(3) .team-card-role::before,
+.team-row-bottom .team-card:nth-child(4) .team-card-role::before {
+  content: "✦ ";
+  color: #f2a65a;
+}
+
+/* General Members */
+#members-grid .team-card-front,
+#members-grid .team-card-back {
+  border: 2.5px solid #2d364d;
+  box-shadow: 6px 6px 0px #0b0e16;
+}
+
+#members-grid .team-card:hover .team-card-front,
+#members-grid .team-card:hover .team-card-back,
+#members-grid .team-card:focus-within .team-card-front,
+#members-grid .team-card:focus-within .team-card-back {
+  border-color: #8f62c2;
+  box-shadow: 8px 8px 0px #0b0e16;
+}
+
+/* Multi-layered Pixel-Retro Team Section & Floating Margin Badges */
+#team,
+.team-section {
+  position: relative;
+  overflow: hidden;
+  padding-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+#team .roster-header,
+.team-section .roster-header {
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.team-row-top .team-card { --card-accent: #8f62c2; }
+.team-row-bottom .team-card:nth-child(1) { --card-accent: #58a6ff; }
+.team-row-bottom .team-card:nth-child(2) { --card-accent: #e06c9f; }
+.team-row-bottom .team-card:nth-child(3),
+.team-row-bottom .team-card:nth-child(4) { --card-accent: #f2a65a; }
+
+.team-card--purple { --card-accent: #8f62c2; }
+.team-card--blue   { --card-accent: #58a6ff; }
+.team-card--pink   { --card-accent: #e06c9f; }
+.team-card--amber  { --card-accent: #f2a65a; }
+
+#core-team-grid .team-card {
+  position: relative;
+  border: 2.5px solid var(--card-accent, #8f62c2);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px #0b0e16,
+    inset 0 0 0 3px rgba(230, 237, 247, 0.08),
+    5px 5px 0 #0b0e16,
+    7px 7px 0 var(--card-accent, #8f62c2);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#core-team-grid .team-card::before,
+#core-team-grid .team-card::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  z-index: 4;
+  pointer-events: none;
+}
+
+#core-team-grid .team-card::before {
+  top: -5px;
+  left: -5px;
+  border-top: 3px solid var(--card-accent, #8f62c2);
+  border-left: 3px solid var(--card-accent, #8f62c2);
+}
+
+#core-team-grid .team-card::after {
+  bottom: -5px;
+  right: -5px;
+  border-bottom: 3px solid var(--card-accent, #8f62c2);
+  border-right: 3px solid var(--card-accent, #8f62c2);
+}
+
+#core-team-grid .team-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow:
+    inset 0 0 0 2px #0b0e16,
+    inset 0 0 0 3px rgba(230, 237, 247, 0.12),
+    8px 8px 0 #0b0e16,
+    10px 10px 0 var(--card-accent, #8f62c2);
 }

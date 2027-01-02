@@ -7,7 +7,7 @@
   <title>AWS Student Builder Group — RBU</title>
   <meta name="description"
     content="A student-led community at RBU focused on hands-on cloud workshops, study circles, and open project demos.">
-  <link rel="stylesheet" href="assets/css/styles.css?v=39">
+  <link rel="stylesheet" href="assets/css/styles.css?v=54">
 </head>
 
 <body data-page="home">
@@ -24,8 +24,8 @@
               with <span class="accent-text">AWS SBG RBU</span>
             </h1>
             <p class="hero-lead">
-              A student-led community at Ramdeobaba University focused on hands-on workshops, study circles, and open
-              project demos.
+              A student-led AWS community at Ramdeobaba University for hands-on workshops, peer learning, and tech
+              convos.
             </p>
             <div class="btn-group">
               <a class="btn btn-primary btn-hero" href="#group-photo">Start quest</a>
@@ -51,11 +51,16 @@
                 <span class="showcase-title">BUILDER.EXE</span>
               </div>
               <div class="showcase-media">
-                <img src="assets/img/team/mascot-female-varsity.jpg"
-                  alt="AWS Student Builder Group RBU pixel mascot wearing varsity jacket"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-                <div class="team-card-fallback" style="display:none;" aria-hidden="true">
-                  <small>AWS SBG RBU</small>
+                <div class="builder-stage" id="builderStage" tabindex="0" role="button" aria-label="AWS SBG RBU mascot. Hover to change expression, or wait for automatic BUILD, CONNECT, LEARN cloud bubbles.">
+                  <div class="mascot-bubble is-visible" id="mascotBubble" data-mood="connect" aria-live="polite">
+                    <span class="bubble-symbol" id="bubbleSymbol">&#10022;</span>
+                    <span class="bubble-text" id="bubbleText">CONNECT</span>
+                    <span class="bubble-puffs" aria-hidden="true">
+                      <span class="puff puff-1"></span>
+                      <span class="puff puff-2"></span>
+                    </span>
+                  </div>
+                  <canvas id="spriteCanvas" class="sprite-canvas" width="160" height="180" aria-hidden="true"></canvas>
                 </div>
               </div>
               <div class="showcase-foot">
@@ -136,15 +141,16 @@
           </article>
 
           <article class="feature-card feature-pink">
-            <span class="feature-eyebrow">COMMUNITY</span>
-            <h2>Study Circles</h2>
-            <p>Peer-led learning tracks covering AWS fundamentals, Linux, containers, and certification prep.</p>
+            <span class="feature-eyebrow">PEER LEARNING</span>
+            <h2>AWS Certification &amp; Study Circles</h2>
+            <p>Small-group prep sessions covering AWS certifications, networking, IAM, and core cloud architecture.</p>
           </article>
 
           <article class="feature-card feature-blue">
-            <span class="feature-eyebrow">SHOWCASE</span>
-            <h2>Project Demos</h2>
-            <p>Open demo days and candid builder talks sharing architecture notes, lessons, and wins.</p>
+            <span class="feature-eyebrow">TECH CONVOS</span>
+            <h2>Tech Talks &amp; Convos</h2>
+            <p>Candid conversations with engineers, architects, and AWS builders on careers, trade-offs, and shipping.
+            </p>
           </article>
         </div>
       </div>

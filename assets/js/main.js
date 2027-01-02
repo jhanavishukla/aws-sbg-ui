@@ -136,3 +136,162 @@
     counterObserver.observe(el);
   });
 })();
+
+/* Interactive retro sprite controller */
+document.addEventListener("DOMContentLoaded", function () {
+  var stage = document.getElementById("builderStage");
+  var canvas = document.getElementById("spriteCanvas");
+  var bubble = document.getElementById("mascotBubble");
+  var bubbleSymbol = document.getElementById("bubbleSymbol");
+  var bubbleText = document.getElementById("bubbleText");
+
+  if (!stage || !canvas || !bubble || !bubbleSymbol || !bubbleText) return;
+
+  var ctx = canvas.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+
+  var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var expressions = [
+    { mood: "learn",   symbol: "\u25c6", text: "LEARN" },
+    { mood: "build",   symbol: "\u25a0", text: "BUILD" },
+    { mood: "connect", symbol: "\u2726", text: "CONNECT" }
+  ];
+
+  var frames = [];
+  var loadedCount = 0;
+  var totalFrames = 13;
+
+  var rows = {
+    idle: [0, 1, 0, 3],
+    wave: [4, 5, 6, 7]
+  };
+
+  var mode = "idle";
+  var isHovered = false;
+  var frameCursor = 0;
+  var frameElapsed = 0;
+  var currentMood = "build";
+  var autoTimer = null;
+  var lastTime = performance.now();
+
+  function applyMood(item) {
+    currentMood = item.mood;
+    bubble.setAttribute("data-mood", item.mood);
+    bubbleSymbol.textContent = item.symbol;
+    bubbleText.textContent = item.text;
+  }
+
+  function pickRandomMood() {
+    var choices = expressions.filter(function (e) {
+      return e.mood !== currentMood;
+    });
+    var next = choices[Math.floor(Math.random() * choices.length)];
+    applyMood(next);
+  }
+
+  function scheduleAutoBubble() {
+    clearTimeout(autoTimer);
+    if (prefersReducedMotion || isHovered) return;
+    var delay = 2800 + Math.floor(Math.random() * 1700);
+    autoTimer = setTimeout(function () {
+      pickRandomMood();
+      scheduleAutoBubble();
+    }, delay);
+  }
+
+  function drawFrame(frameIndex) {
+    var frameImg = frames[frameIndex];
+    if (!frameImg || !frameImg.complete || frameImg.naturalWidth === 0) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(frameImg, 0, 0, canvas.width, canvas.height);
+  }
+
+  function swapExpression() {
+    mode = "wave";
+    frameCursor = (frameCursor + 1) % rows.wave.length;
+    frameElapsed = 0;
+    pickRandomMood();
+    drawFrame(rows.wave[frameCursor]);
+  }
+
+  stage.addEventListener("mouseenter", function () {
+    isHovered = true;
+    clearTimeout(autoTimer);
+    mode = "wave";
+    frameCursor = 0;
+    frameElapsed = 0;
+    pickRandomMood();
+  });
+
+  stage.addEventListener("focusin", function () {
+    isHovered = true;
+    clearTimeout(autoTimer);
+    mode = "wave";
+    frameCursor = 0;
+    frameElapsed = 0;
+    pickRandomMood();
+  });
+
+  stage.addEventListener("mouseleave", function () {
+    isHovered = false;
+    mode = "idle";
+    frameCursor = 0;
+    frameElapsed = 0;
+    scheduleAutoBubble();
+  });
+
+  stage.addEventListener("focusout", function () {
+    isHovered = false;
+    mode = "idle";
+    frameCursor = 0;
+    frameElapsed = 0;
+    scheduleAutoBubble();
+  });
+
+  stage.addEventListener("click", swapExpression);
+  stage.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      swapExpression();
+    }
+  });
+
+  function tick(now) {
+    var dt = now - lastTime;
+    lastTime = now;
+
+    if (prefersReducedMotion) {
+      drawFrame(0);
+      return;
+    }
+
+    var seq = rows[mode];
+    var stepMs = mode === "wave" ? 200 : 550;
+    frameElapsed += dt;
+
+    if (frameElapsed >= stepMs) {
+      frameElapsed = 0;
+      frameCursor = (frameCursor + 1) % seq.length;
+    }
+
+    drawFrame(seq[frameCursor]);
+    requestAnimationFrame(tick);
+  }
+
+  scheduleAutoBubble();
+
+  for (var i = 0; i < totalFrames; i += 1) {
+    (function (index) {
+      var img = new Image();
+      img.onload = function () {
+        loadedCount += 1;
+        if (index === 0) {
+          drawFrame(0);
+          requestAnimationFrame(tick);
+        }
+      };
+      img.src = "assets/images/sprite/frame-" + index + ".png";
+      frames[index] = img;
+    })(i);
+  }
+});
