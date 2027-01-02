@@ -1,6 +1,6 @@
 /* Lightweight hero grid spotlight (respects reduced motion) */
 (function () {
-  var hero = document.getElementById("hero-stage");
+  var hero = document.getElementById("home") || document.getElementById("hero-stage");
   if (!hero) return;
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
@@ -20,46 +20,119 @@
   });
 })();
 
-/* Interactive Micro Architectural Flow Line */
+/* One-shot section reveal & scroll-spy via IntersectionObserver */
 (function () {
-  var track = document.querySelector(".flow-track");
-  if (!track) return;
-  var nodes = Array.prototype.slice.call(track.querySelectorAll(".flow-node"));
-  var glider = track.querySelector(".flow-glider");
-  if (!nodes.length || !glider) return;
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function moveGlider(node) {
-    var trackRect = track.getBoundingClientRect();
-    var nodeRect = node.getBoundingClientRect();
-    var offsetX = nodeRect.left - trackRect.left;
-    glider.style.width = nodeRect.width + "px";
-    glider.style.transform = "translateX(" + offsetX + "px)";
+  if (reduced || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) {
+      el.classList.add("is-visible");
+    });
+    return;
   }
 
-  function setActive(index) {
-    nodes.forEach(function (n, i) {
-      n.classList.toggle("active", i === index);
+  var revealObserver = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
     });
-    moveGlider(nodes[index]);
-  }
+  }, { threshold: 0.12 });
 
-  nodes.forEach(function (node, index) {
-    node.addEventListener("click", function () {
-      setActive(index);
-    });
-    node.addEventListener("mouseenter", function () {
-      setActive(index);
-    });
-    node.addEventListener("focus", function () {
-      setActive(index);
-    });
+  reveals.forEach(function (el) {
+    revealObserver.observe(el);
   });
 
-  window.addEventListener("resize", function () {
-    var active = track.querySelector(".flow-node.active") || nodes[0];
-    moveGlider(active);
-  });
+  var sections = Array.prototype.slice.call(document.querySelectorAll("main section[id]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".primary-nav a"));
+  if (!sections.length || !navLinks.length) return;
 
-  setActive(0);
+  var mapHref = {
+    home: "index.html",
+    about: "about.html",
+    events: "events.html",
+    team: "team.html",
+    speakers: "speakers.html"
+  };
+
+  var spyObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var targetHref = mapHref[entry.target.id];
+      if (!targetHref) return;
+      navLinks.forEach(function (link) {
+        link.classList.toggle("active", link.getAttribute("href") === targetHref);
+      });
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+
+  sections.forEach(function (sec) {
+    spyObserver.observe(sec);
+  });
 })();
 
+/* Ease-out count-up animation for About stats (idempotent) */
+(function () {
+  if (window.__SBG_COUNTERS_INIT__) return;
+  window.__SBG_COUNTERS_INIT__ = true;
+
+  var counters = Array.prototype.slice.call(document.querySelectorAll("[data-target]"));
+  if (!counters.length) return;
+
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) {
+    counters.forEach(function (el) {
+      el.dataset.animated = "true";
+      el.textContent = el.getAttribute("data-target") + (el.getAttribute("data-suffix") || "");
+    });
+    return;
+  }
+
+  function animateCounter(el) {
+    if (el.dataset.animated === "true") return;
+    el.dataset.animated = "true";
+
+    var target = parseInt(el.getAttribute("data-target"), 10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var duration = 900;
+    var start = null;
+    var rafId = null;
+
+    function step(timestamp) {
+      if (!start) start = timestamp;
+      var elapsed = timestamp - start;
+      var t = Math.min(elapsed / duration, 1);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var current = Math.round(eased * target);
+      el.textContent = current + suffix;
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(step);
+      } else {
+        el.textContent = target + suffix;
+        if (rafId) window.cancelAnimationFrame(rafId);
+      }
+    }
+
+    el.textContent = "0" + suffix;
+    rafId = window.requestAnimationFrame(step);
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(animateCounter);
+    return;
+  }
+
+  var counterObserver = new IntersectionObserver(function (entries, obs) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      animateCounter(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.25 });
+
+  counters.forEach(function (el) {
+    counterObserver.observe(el);
+  });
+})();
